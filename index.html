@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium fitness center in Denpasar, Bali. 4.9-star rated gym with professional training facilities. Book your free trial today!">
+    <meta name="keywords" content="gym Penatih Denpasar, fitness center Bali, gym near me Denpasar Timur">
+    <title>Lava Gym Penatih | Forge Your Strength in Paradise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+    <style>
+        :root {
+            --charcoal: #1A1A1A;
+            --lava-orange: #FF6B35;
+            --tropical-green: #2D5016;
+            --pure-white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --text-dark: #333333;
+            --text-light: #E0E0E0;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--pure-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        body.dark-mode {
+            background-color: var(--charcoal);
+            color: var(--text-light);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--lava-orange);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            border: 2px solid var(--lava-orange);
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--lava-orange);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--lava-orange);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--lava-orange);
+            color: white;
+        }
+
+        .btn-dark {
+            background-color: var(--charcoal);
+            border-color: var(--charcoal);
+        }
+
+        .btn-dark:hover {
+            background-color: transparent;
+            color: var(--charcoal);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.8rem;
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+        }
+
+        .badge {
+            background-color: var(--lava-orange);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            font-size: 2.2rem;
+            color: var(--charcoal);
+        }
+
+        body.dark-mode .section-title {
+            color: var(--pure-white);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--lava-orange);
+            border-radius: 2px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--charcoal);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--lava-orange);
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .logo-text span {
+            color: var(--lava-orange);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--lava-orange);
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--lava-orange);
+            transition: var(--transition);
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .toggle-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .toggle-btn:hover {
+            color: var(--lava-orange);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)),
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 150px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .hero-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--lava-orange);
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        .hero-badge i {
+            color: #FFD700;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Quick Info Bar */
+        .quick-info {
+            background-color: var(--tropical-green);
+            color: white;
+            padding: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .info-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-item i {
+            color: var(--lava-orange);
+            font-size: 1.1rem;
+        }
+
+        .info-item .status {
+            background-color: #4CAF50;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background-color: var(--light-gray);
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        body.dark-mode .trust-bar {
+            background-color: #222;
+        }
+
+        .rating-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+        }
+
+        .rating-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .review-badge {
+            background-color: var(--pure-white);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .review-badge i {
+            color: var(--lava-orange);
+        }
+
+        /* Equipment Section */
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .equipment-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        body.dark-mode .equipment-card {
+            background: #222;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .equipment-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .equipment-content {
+            padding: 20px;
+        }
+
+        .equipment-content h3 {
+            margin-bottom: 10px;
+            color: var(--charcoal);
+        }
+
+        body.dark-mode .equipment-content h3 {
+            color: var(--pure-white);
+        }
+
+        .equipment-content p {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Membership Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        body.dark-mode .pricing-card {
+            background: #222;
+            border-color: #333;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--lava-orange);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .pricing-card.featured .popular-badge {
+            display: block;
+        }
+
+        .popular-badge {
+            display: none;
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--lava-orange);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .pricing-header {
+            background: var(--charcoal);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.4rem;
+        }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        .pricing-body {
+            padding: 25px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.dark-mode .features-list li {
+            border-color: #333;
+        }
+
+        .features-list li i {
+            color: var(--tropical-green);
+        }
+
+        /* Map Section */
+        .map-section {
+            background-color: var(--light-gray);
+            padding: 0;
+        }
+
+        body.dark-mode .map-section {
+            background-color: #222;
+        }
+
+        .map-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .map-info {
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .map-info h2 {
+            margin-bottom: 20px;
+            color: var(--charcoal);
+        }
+
+        body.dark-mode .map-info h2 {
+            color: var(--pure-white);
+        }
+
+        .map-info p {
+            margin-bottom: 30px;
+        }
+
+        .address {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        body.dark-mode .address {
+            background: #333;
+        }
+
+        .address-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .address-item i {
+            color: var(--lava-orange);
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .map-embed {
+            height: 100%;
+            min-height: 400px;
+            background: #ddd;
+            position: relative;
+        }
+
+        .map-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            background: url('https://maps.googleapis.com/maps/api/staticmap?center=96PV%2BQP%20Penatih%20Dangin%20Puri&zoom=15&size=600x400&key=YOUR_API_KEY') center/cover;
+            color: var(--charcoal);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--charcoal) 0%, #222 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/polka-dots.png');
+            opacity: 0.1;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--charcoal);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--lava-orange);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--lava-orange);
+        }
+
+        .footer-col p, .footer-col a {
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--lava-orange);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--lava-orange);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Floating Buttons */
+        .floating-actions {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .fab {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .fab:hover {
+            transform: translateY(-3px);
+        }
+
+        .fab.whatsapp {
+            background-color: #25D366;
+        }
+
+        .fab.call {
+            background-color: var(--lava-orange);
+        }
+
+        .fab.dark-mode {
+            background-color: var(--charcoal);
+            border: 2px solid white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .map-container {
+                grid-template-columns: 1fr;
+            }
+
+            .map-embed {
+                min-height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                order: 3;
+                margin-top: 15px;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 100px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .info-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .rating-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-badge {
+                position: static;
+                margin: 20px auto 0;
+                width: fit-content;
+            }
+
+            .cta-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .floating-actions {
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .fab {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-fire"></i></div>
+                <div class="logo-text">LAVA <span>GYM</span></div>
+            </div>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#facilities">Facilities</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="toggle-btn" id="lang-toggle" title="Toggle Language">ID</button>
+                <button class="toggle-btn" id="dark-mode-toggle" title="Dark Mode"><i class="fas fa-moon"></i></button>
+                <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-badge">
+            <i class="fas fa-star"></i> 4.9 (53 Reviews)
+        </div>
+        <div class="container hero-content">
+            <h1>Forge Your Strength in Paradise</h1>
+            <p>Premium fitness facilities in the heart of Penatih. Experience professional training in a tropical environment.</p>
+            <div class="hero-btns">
+                <a href="#pricing" class="btn btn-large">Book Free Trial</a>
+                <a href="tel:081337755950" class="btn btn-large btn-outline"><i class="fas fa-phone"></i> 0813-3775-5950</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Info Bar -->
+    <div class="quick-info">
+        <div class="container info-container">
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Jl. Ida Bagus Japa No.1, Penatih Dangin Puri</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <span><span class="status">Open Now</span> · Closes 9:00 PM</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone"></i>
+                <span><a href="tel:081337755950" style="color: white; text-decoration: none;">0813-3775-5950</a></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="container rating-container">
+            <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+            <div class="rating-text">4.9 Average Rating</div>
+            <div class="review-badge">
+                <i class="fab fa-google"></i> 53 Google Reviews
+            </div>
+        </div>
+    </div>
+
+    <!-- Equipment Section -->
+    <section class="section" id="facilities">
+        <div class="container">
+            <h2 class="section-title">Premium Equipment & Facilities</h2>
+            <div class="equipment-grid">
+                <div class="equipment-card">
+                    <div class="equipment-img" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="equipment-content">
+                        <h3>Strength Training Zone</h3>
+                        <p>Complete range of premium strength equipment including squat racks, Olympic platforms, and free weights.</p>
+                        <a href="#" class="btn btn-small">View Gallery</a>
+                    </div>
+                </div>
+                <div class="equipment-card">
+                    <div class="equipment-img" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="equipment-content">
+                        <h3>Cardio & Conditioning</h3>
+                        <p>Treadmills, ellipticals, rowers, and functional trainers with panoramic views of tropical greenery.</p>
+                        <a href="#" class="btn btn-small">View Gallery</a>
+                    </div>
+                </div>
+                <div class="equipment-card">
+                    <div class="equipment-img" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="equipment-content">
+                        <h3>Functional Training Area</h3>
+                        <p>Spacious turf zone with sleds, battle ropes, kettlebells, and plyometric equipment for dynamic workouts.</p>
+                        <a href="#" class="btn btn-small">View Gallery</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Pricing -->
+    <section class="section" id="pricing" style="background-color: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">Membership Options</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Basic</h3>
+                        <div class="price">IDR 250K <span>/month</span></div>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Gym Access (9AM-6PM)</li>
+                            <li><i class="fas fa-check-circle"></i> Locker Facilities</li>
+                            <li><i class="fas fa-check-circle"></i> Shower Access</li>
+                            <li><i class="fas fa-check-circle"></i> Free WiFi</li>
+                        </ul>
+                        <a href="#" class="btn">Get Started</a>
+                    </div>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="popular-badge">MOST POPULAR</div>
+                    <div class="pricing-header">
+                        <h3>Premium</h3>
+                        <div class="price">IDR 450K <span>/month</span></div>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> 24/7 Gym Access</li>
+                            <li><i class="fas fa-check-circle"></i> All Equipment Access</li>
+                            <li><i class="fas fa-check-circle"></i> Group Classes</li>
+                            <li><i class="fas fa-check-circle"></i> Nutrition Consultation</li>
+                            <li><i class="fas fa-check-circle"></i> Guest Passes (2/month)</li>
+                        </ul>
+                        <a href="#" class="btn">Get Started</a>
+                    </div>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Personal Training</h3>
+                        <div class="price">IDR 150K <span>/session</span></div>
+                    </div>
+                    <div class="pricing-body">
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> Certified Trainers</li>
+                            <li><i class="fas fa-check-circle"></i> Custom Programs</li>
+                            <li><i class="fas fa-check-circle"></i> Progress Tracking</li>
+                            <li><i class="fas fa-check-circle"></i> Nutrition Planning</li>
+                            <li><i class="fas fa-check-circle"></i> Flexible Scheduling</li>
+                        </ul>
+                        <a href="#" class="btn">Book Session</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section map-section" id="contact">
+        <div class="map-container">
+            <div class="map-info">
+                <h2>Visit Our Premium Facility</h2>
+                <p>Located in the heart of Penatih Dangin Puri, our gym is easily accessible from all parts of Denpasar Timur with ample parking space.</p>
+
+                <div class="address">
+                    <div class="address-item">
+                        <i class="fas fa-map-pin"></i>
+                        <div>
+                            <strong>Address</strong><br>
+                            Jl. Ida Bagus Japa No.1<br>
+                            Penatih Dangin Puri, Kec. Denpasar Tim.<br>
+                            Kota Denpasar, Bali 80235
+                        </div>
+                    </div>
+                    <div class="address-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Opening Hours</strong><br>
+                            Mon-Sun: 6:00 AM - 9:00 PM<br>
+                            <span class="status">Open Now</span>
+                        </div>
+                    </div>
+                    <div class="address-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Plus Code</strong><br>
+                            96PV+QP Penatih Dangin Puri
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-btns">
+                    <a href="https://maps.google.com/?q=96PV%2BQP%20Penatih%20Dangin%20Puri" class="btn btn-outline">Get Directions</a>
+                    <a href="https://wa.me/6281337755950" class="btn"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+                </div>
+            </div>
+            <div class="map-embed">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt" style="font-size: 3rem; margin-right: 15px;"></i>
+                    Google Map Integration
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container cta-content">
+            <h2>Ready to Transform Your Fitness?</h2>
+            <p>Join our community of dedicated fitness enthusiasts. Experience professional training in a premium environment.</p>
+            <div class="cta-btns">
+                <a href="#" class="btn btn-large">Book Your Free Tour</a>
+                <a href="tel:081337755950" class="btn btn-large btn-outline"><i class="fas fa-phone"></i> Call Now: 0813-3775-5950</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>About Lava Gym</h3>
+                    <p>Premium fitness center in Denpasar, Bali. We provide professional training facilities with a focus on strength, wellness, and community.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <p><a href="#home">Home</a></p>
+                    <p><a href="#facilities">Facilities</a></p>
+                    <p><a href="#pricing">Pricing</a></p>
+                    <p><a href="#about">About Us</a></p>
+                    <p><a href="#contact">Contact</a></p>
+                </div>
+                <div class="footer-col">
+                    <h3>Facilities</h3>
+                    <p><a href="#">Strength Training</a></p>
+                    <p><a href="#">Cardio Zone</a></p>
+                    <p><a href="#">Functional Training</a></p>
+                    <p><a href="#">Group Classes</a></p>
+                    <p><a href="#">Locker Rooms</a></p>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Ida Bagus Japa No.1, Penatih</p>
+                    <p><i class="fas fa-phone"></i> 0813-3775-5950</p>
+                    <p><i class="fas fa-envelope"></i> info@lavagymbali.com</p>
+                    <p><i class="fas fa-clock"></i> Daily: 6AM - 9PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Lava Gym Penatih. All rights reserved. | Designed for Strength & Wellness</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <a href="https://wa.me/6281337755950" class="fab whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:081337755950" class="fab call" title="Call Now"><i class="fas fa-phone"></i></a>
+        <button class="fab dark-mode" id="fab-dark-mode" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const nav = document.getElementById('main-nav');
+            nav.classList.toggle('active');
+        });
+
+        // Dark Mode Toggle
+        const darkModeToggle = () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+
+            // Update icon
+            const moonIcon = document.querySelector('#dark-mode-toggle i');
+            const fabIcon = document.querySelector('#fab-dark-mode i');
+
+            if (moonIcon) {
+                moonIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            }
+
+            if (fabIcon) {
+                fabIcon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            }
+
+            // Save preference
+            localStorage.setItem('darkMode', isDark);
+        };
+
+        // Check for saved preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-mode');
+            const moonIcon = document.querySelector('#dark-mode-toggle i');
+            const fabIcon = document.querySelector('#fab-dark-mode i');
+            if (moonIcon) moonIcon.className = 'fas fa-sun';
+            if (fabIcon) fabIcon.className = 'fas fa-sun';
+        }
+
+        document.getElementById('dark-mode-toggle').addEventListener('click', darkModeToggle);
+        document.getElementById('fab-dark-mode').addEventListener('click', darkModeToggle);
+
+        // Language Toggle (simulated)
+        let isEnglish = true;
+        document.getElementById('lang-toggle').addEventListener('click', function() {
+            isEnglish = !isEnglish;
+            this.textContent = isEnglish ? 'ID' : 'EN';
+            // In a real implementation, this would translate content
+            alert('Language toggle simulated. In production, this would switch between Indonesian and English.');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('main-nav').classList.remove('active');
+                }
+            });
+        });
+
+        // Initialize map (placeholder function)
+        function initMap() {
+            // In production, this would initialize the Google Map
+            console.log('Google Maps would initialize here');
+        }
+
+        // Simulate real-time status update
+        function updateGymStatus() {
+            const now = new Date();
+            const hour = now.getHours();
+            const statusElement = document.querySelector('.status');
+
+            if (hour >= 6 && hour < 21) {
+                if (statusElement) statusElement.textContent = 'Open Now';
+            } else {
+                if (statusElement) {
+                    statusElement.textContent = 'Closed';
+                    statusElement.style.backgroundColor = '#F44336';
+                }
+            }
+        }
+
+        // Update status on load
+        window.addEventListener('load', updateGymStatus);
+    </script>
+</body>
+</html>
